@@ -1,0 +1,181 @@
+[gd_scene load_steps=11 format=3 uid="uid://bt180u035mxqc"]
+
+[ext_resource type="Script" path="res://scenes/collections/cardscript.gd" id="1_ijmlp"]
+[ext_resource type="Texture2D" uid="uid://cy6l7mw266ixk" path="res://assets/images/icons/icon3x3.png" id="3_4h5cs"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="3_sa7th"]
+[ext_resource type="Texture2D" uid="uid://d2wijrwgaud4b" path="res://assets/images/icons/magnet.png" id="3_shb4j"]
+[ext_resource type="Shader" path="res://scenes/collections/CardArt.gdshader" id="4_g6t1r"]
+[ext_resource type="Texture2D" uid="uid://c2s1juyynueit" path="res://assets/images/cards/algorithms.png" id="6_i3pk2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0bh2"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6r1fw"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 1, 1, 1)
+border_blend = true
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+shadow_color = Color(0, 0, 1, 1)
+shadow_size = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_37e5v"]
+shader = ExtResource("4_g6t1r")
+shader_parameter/alpha_fade_amount = 0.704
+shader_parameter/edge_thickness = 0.19
+shader_parameter/modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yg74"]
+bg_color = Color(0, 1, 0, 1)
+
+[node name="Control" type="Control"]
+custom_minimum_size = Vector2(250, 340)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 250.0
+offset_bottom = 340.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_ijmlp")
+
+[node name="CanUpgradeLabel" type="Label" parent="."]
+z_index = 4
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_l0bh2")
+text = "⬆️"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_6r1fw")
+
+[node name="DetailsButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sa7th")
+theme_override_font_sizes/font_size = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DetailsButton"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_right = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="name" type="Label" parent="DetailsButton/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 1, 1)
+theme_override_fonts/font = ExtResource("3_sa7th")
+theme_override_font_sizes/font_size = 24
+text = "DAILY PRACTICE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="image" type="TextureRect" parent="DetailsButton/VBoxContainer"]
+z_index = -1
+material = SubResource("ShaderMaterial_37e5v")
+layout_mode = 2
+size_flags_vertical = 6
+texture = ExtResource("6_i3pk2")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DetailsButton/VBoxContainer/image"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="StatTextureRect" type="TextureRect" parent="DetailsButton/VBoxContainer/image/HBoxContainer"]
+modulate = Color(0, 1, 1, 1)
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 2
+texture = ExtResource("3_shb4j")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="CubeTextureRect" type="TextureRect" parent="DetailsButton/VBoxContainer/image/HBoxContainer"]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 10
+texture = ExtResource("3_4h5cs")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="level" type="Label" parent="DetailsButton/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 1, 1)
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("3_sa7th")
+theme_override_font_sizes/font_size = 18
+text = "LEVEL 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="DetailsButton/VBoxContainer"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_0yg74")
+value = 30.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="DetailsButton/VBoxContainer/ProgressBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 18
+text = "2/20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="DetailsButton" to="." method="_on_details_button_pressed"]

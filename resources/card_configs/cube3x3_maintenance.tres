@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://da5cjm2vsuf6k"]
+
+[ext_resource type="Texture2D" uid="uid://c4gcaj07ebef4" path="res://assets/images/cards/maintenance.png" id="1_0v3mr"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_bfh40"]
+[ext_resource type="Resource" uid="uid://se4h14dfvv40" path="res://resources/stat_configs/corner_cutting.tres" id="3_mqnks"]
+
+[resource]
+script = ExtResource("2_bfh40")
+id = "11"
+card_name = "Maintenance"
+rarity = 2
+image = ExtResource("1_0v3mr")
+cube_name = "CUBE3X3"
+stat = ExtResource("3_mqnks")
+description = "Improves [color=green] Corner Cutting[/color]. Increased tolerance for misaligned swipes.."

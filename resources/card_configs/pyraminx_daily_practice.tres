@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://dgm1n1ia0rm5w"]
+
+[ext_resource type="Texture2D" uid="uid://embrdxn86505" path="res://assets/images/cards/pyraminx_fingertricks.png" id="1_u35vs"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_i1fw7"]
+[ext_resource type="Resource" uid="uid://d2rcaqa6jny3i" path="res://resources/stat_configs/reaction.tres" id="3_dygqv"]
+
+[resource]
+script = ExtResource("2_i1fw7")
+id = "21"
+card_name = "Daily Practice"
+rarity = 1
+image = ExtResource("1_u35vs")
+cube_name = "PYRAMINX"
+stat = ExtResource("3_dygqv")
+description = "Reduces move count while solving"

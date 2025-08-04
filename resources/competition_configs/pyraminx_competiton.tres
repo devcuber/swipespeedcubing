@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CompetitionDefinition" load_steps=2 format=3 uid="uid://sffk16v6gd2b"]
+
+[ext_resource type="Script" path="res://scripts/models/competitions/CompetitionDefinition.gd" id="1_8hkfd"]
+
+[resource]
+script = ExtResource("1_8hkfd")
+id = "pyraminx_competition"
+name = "PYRAMINX COMPETITION"
+cube = "PYRAMINX"

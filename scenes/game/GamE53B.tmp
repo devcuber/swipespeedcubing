@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://uqutw0utk4c8"]
+
+[ext_resource type="Script" path="res://scenes/game/game_manager.gd" id="1_bip08"]
+[ext_resource type="PackedScene" uid="uid://7xs503m6v6cb" path="res://scenes/game/Arrow.tscn" id="2_r3yr7"]
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_bip08")
+arrow_scene = ExtResource("2_r3yr7")
+arrow_positions = Array[Vector2]([Vector2(100, 100), Vector2(0, 0)])
+num_arrows = null
+
+[node name="ArrowContainer" type="Node2D" parent="."]

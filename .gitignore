@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+export_presets.cfg
+*.import
+.DS_Store
+*.tscn.
+*.scn.
+*.exe
+*.apk
+*.zip
+*.rar
+*.7z
+*.tmp

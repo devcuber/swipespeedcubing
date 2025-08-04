@@ -1,0 +1,78 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjqonhqd33836"]
+
+[ext_resource type="Script" path="res://scenes/collections/cube_level_up.gd" id="1_8xt7o"]
+[ext_resource type="Texture2D" uid="uid://c1i35caxhi2t1" path="res://assets/images/pyraminx/5.png" id="2_rn8yw"]
+[ext_resource type="AudioStream" uid="uid://d3gy70k8dwl4s" path="res://assets/sounds/music/Alpha Dance.ogg" id="3_1lhh3"]
+
+[node name="NewCubes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8xt7o")
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 49.0
+offset_right = 707.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 35
+text = "Awesome! Your cube just leveled up! 🎉"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 1089.0
+offset_right = 530.0
+offset_bottom = 1214.0
+theme_override_font_sizes/font_size = 40
+text = "CLAIM"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 142.0
+offset_right = 605.0
+offset_bottom = 629.0
+texture = ExtResource("2_rn8yw")
+
+[node name="DescriptionLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 645.0
+offset_right = 703.0
+offset_bottom = 977.0
+theme_override_font_sizes/font_size = 30
+text = " Now you can solve it in just 6 moves during tournaments!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TournamentMovesLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 210.0
+offset_right = 643.0
+offset_bottom = 279.0
+theme_override_font_sizes/font_size = 50
+text = "25"
+
+[node name="Label" type="Label" parent="TournamentMovesLabel"]
+layout_mode = 0
+offset_left = -80.0
+offset_top = -59.0
+offset_right = 137.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 25
+text = "Tournament moves"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_1lhh3")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

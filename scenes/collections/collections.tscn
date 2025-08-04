@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=3 uid="uid://bpeo1oqc7achd"]
+
+[ext_resource type="Script" path="res://scenes/collections/collection_interface.gd" id="1_ogy3m"]
+[ext_resource type="PackedScene" uid="uid://bt180u035mxqc" path="res://scenes/collections/Card.tscn" id="2_edl0i"]
+[ext_resource type="AudioStream" uid="uid://6qlgbgukrkwn" path="res://assets/sounds/music/Retro Mystic.ogg" id="3_6o1nv"]
+[ext_resource type="PackedScene" uid="uid://dwd0odp67y1s3" path="res://scenes/collections/CardDetails.tscn" id="4_eawjh"]
+[ext_resource type="Texture2D" uid="uid://c0ohviyfvdhso" path="res://assets/images/cube3x3/scrambledcube.png" id="4_wh05w"]
+[ext_resource type="PackedScene" uid="uid://c1lf1vbpqbesn" path="res://scenes/main_menu/TopBar.tscn" id="5_mtp7o"]
+[ext_resource type="PackedScene" uid="uid://ccfn83eg6431b" path="res://scenes/collections/StatSlot.tscn" id="6_3siuy"]
+[ext_resource type="PackedScene" uid="uid://cn3f0h161na5t" path="res://scenes/main_menu/NavigationBar.tscn" id="6_74eaq"]
+
+[node name="CollectionScene" type="CanvasLayer"]
+script = ExtResource("1_ogy3m")
+card_scene = ExtResource("2_edl0i")
+stat_slot_scene = ExtResource("6_3siuy")
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_6o1nv")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="TopBar" parent="." instance=ExtResource("5_mtp7o")]
+
+[node name="UI" type="Panel" parent="."]
+offset_left = 41.0
+offset_top = 105.0
+offset_right = 679.0
+offset_bottom = 1143.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -298.5
+offset_right = 298.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="CubeTextureRect" type="TextureRect" parent="UI/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+texture = ExtResource("4_wh05w")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="UnlockLabel" type="Label" parent="UI/VBoxContainer/HBoxContainer/VBoxContainer/CubeTextureRect"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 23.0
+offset_right = 188.0
+offset_bottom = 139.0
+theme_override_font_sizes/font_size = 25
+text = "Locked"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CubeNameLabel" type="Label" parent="UI/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CUBE3X3"
+horizontal_alignment = 1
+
+[node name="StatsGridContainer" type="GridContainer" parent="UI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="StatSlot" parent="UI/VBoxContainer/HBoxContainer/StatsGridContainer" instance=ExtResource("6_3siuy")]
+layout_mode = 2
+
+[node name="StatSlot2" parent="UI/VBoxContainer/HBoxContainer/StatsGridContainer" instance=ExtResource("6_3siuy")]
+layout_mode = 2
+
+[node name="StatSlot3" parent="UI/VBoxContainer/HBoxContainer/StatsGridContainer" instance=ExtResource("6_3siuy")]
+layout_mode = 2
+
+[node name="StatSlot4" parent="UI/VBoxContainer/HBoxContainer/StatsGridContainer" instance=ExtResource("6_3siuy")]
+layout_mode = 2
+
+[node name="StatSlot5" parent="UI/VBoxContainer/HBoxContainer/StatsGridContainer" instance=ExtResource("6_3siuy")]
+layout_mode = 2
+
+[node name="StatSlot6" parent="UI/VBoxContainer/HBoxContainer/StatsGridContainer" instance=ExtResource("6_3siuy")]
+layout_mode = 2
+
+[node name="CardsContainer" type="ScrollContainer" parent="UI/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CardsGrid" type="GridContainer" parent="UI/VBoxContainer/CardsContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/h_separation = 50
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="Control" parent="UI/VBoxContainer/CardsContainer/CardsGrid" instance=ExtResource("2_edl0i")]
+layout_mode = 2
+
+[node name="Control2" parent="UI/VBoxContainer/CardsContainer/CardsGrid" instance=ExtResource("2_edl0i")]
+layout_mode = 2
+
+[node name="Control3" parent="UI/VBoxContainer/CardsContainer/CardsGrid" instance=ExtResource("2_edl0i")]
+layout_mode = 2
+
+[node name="Control4" parent="UI/VBoxContainer/CardsContainer/CardsGrid" instance=ExtResource("2_edl0i")]
+layout_mode = 2
+
+[node name="Control5" parent="UI/VBoxContainer/CardsContainer/CardsGrid" instance=ExtResource("2_edl0i")]
+layout_mode = 2
+
+[node name="Control6" parent="UI/VBoxContainer/CardsContainer/CardsGrid" instance=ExtResource("2_edl0i")]
+layout_mode = 2
+
+[node name="CardDetails" parent="." instance=ExtResource("4_eawjh")]
+layer = 2
+visible = false
+
+[node name="NavigationBar" parent="." instance=ExtResource("6_74eaq")]

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CubeDefinition" load_steps=10 format=3 uid="uid://125memkiwhsk"]
+
+[ext_resource type="Script" path="res://scripts/models/cubes/move.gd" id="1_3qe8i"]
+[ext_resource type="Texture2D" uid="uid://cay1ajbgdiqjg" path="res://assets/images/icons/iconpyraminx.png" id="1_h8kfr"]
+[ext_resource type="Script" path="res://scripts/models/cubes/cube_definition.gd" id="3_ows6v"]
+[ext_resource type="Texture2D" uid="uid://d0a134s2blird" path="res://assets/images/pyraminx/1.png" id="3_ptosd"]
+[ext_resource type="Texture2D" uid="uid://c1i35caxhi2t1" path="res://assets/images/pyraminx/5.png" id="5_yl0vc"]
+
+[sub_resource type="Resource" id="Resource_rxe2x"]
+script = ExtResource("1_3qe8i")
+move = "R"
+arrow = "↑"
+inverse_arrow = "↓"
+tail_position = Vector2(300, 750)
+head_position = Vector2(410, 610)
+
+[sub_resource type="Resource" id="Resource_a4twv"]
+script = ExtResource("1_3qe8i")
+move = "U"
+arrow = "←"
+inverse_arrow = "→"
+tail_position = Vector2(400, 600)
+head_position = Vector2(260, 540)
+
+[sub_resource type="Resource" id="Resource_s26os"]
+script = ExtResource("1_3qe8i")
+move = "L"
+arrow = "↓"
+inverse_arrow = "↑"
+tail_position = Vector2(270, 550)
+head_position = Vector2(270, 750)
+
+[sub_resource type="Resource" id="Resource_mu2mf"]
+script = ExtResource("1_3qe8i")
+move = "B"
+arrow = "↑"
+inverse_arrow = "↓"
+tail_position = Vector2(520, 750)
+head_position = Vector2(520, 610)
+
+[resource]
+script = ExtResource("3_ows6v")
+name = "PYRAMINX"
+scrambled_image = ExtResource("3_ptosd")
+solved_image = ExtResource("5_yl0vc")
+cube_category = 0
+icon = ExtResource("1_h8kfr")
+moves = Array[ExtResource("1_3qe8i")]([SubResource("Resource_rxe2x"), SubResource("Resource_a4twv"), SubResource("Resource_s26os"), SubResource("Resource_mu2mf")])
+stat_base_value_adjustments = {
+"efficiency": 13.0
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://forabpcprcx5"]
+
+[ext_resource type="Texture2D" uid="uid://dwkybvsesyc64" path="res://assets/images/cards/cube4x4_algorithms.jpg" id="1_85jkc"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_fuooj"]
+[ext_resource type="Resource" uid="uid://8rq4gkpeqisd" path="res://resources/stat_configs/inspection.tres" id="3_aepjq"]
+
+[resource]
+script = ExtResource("2_fuooj")
+id = "14"
+card_name = "Concentration"
+rarity = 1
+image = ExtResource("1_85jkc")
+cube_name = "CUBE4X4"
+stat = ExtResource("3_aepjq")
+description = "Boosts [color=green]Concentration[/color].More time for inspection."

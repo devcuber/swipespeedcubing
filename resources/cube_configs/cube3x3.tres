@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CubeDefinition" load_steps=12 format=3 uid="uid://bqsu7cm7bu15u"]
+
+[ext_resource type="Script" path="res://scripts/models/cubes/move.gd" id="1_1wc1o"]
+[ext_resource type="Texture2D" uid="uid://cy6l7mw266ixk" path="res://assets/images/icons/icon3x3.png" id="1_yacck"]
+[ext_resource type="Script" path="res://scripts/models/cubes/cube_definition.gd" id="2_5kugh"]
+[ext_resource type="Texture2D" uid="uid://c0ohviyfvdhso" path="res://assets/images/cube3x3/scrambledcube.png" id="2_ege87"]
+[ext_resource type="Texture2D" uid="uid://c81j8k1h2hsr5" path="res://assets/images/cube3x3/solved.png" id="4_qh2y0"]
+
+[sub_resource type="Resource" id="Resource_rxe2x"]
+script = ExtResource("1_1wc1o")
+move = "R"
+arrow = "↑"
+inverse_arrow = "↓"
+tail_position = Vector2(300, 770)
+head_position = Vector2(300, 600)
+
+[sub_resource type="Resource" id="Resource_j8fke"]
+script = ExtResource("1_1wc1o")
+move = "U"
+arrow = "←"
+inverse_arrow = "→"
+tail_position = Vector2(300, 590)
+head_position = Vector2(150, 520)
+
+[sub_resource type="Resource" id="Resource_wt4oe"]
+script = ExtResource("1_1wc1o")
+move = "F"
+arrow = "↓"
+inverse_arrow = "↑"
+tail_position = Vector2(400, 600)
+head_position = Vector2(400, 770)
+
+[sub_resource type="Resource" id="Resource_ej0ep"]
+script = ExtResource("1_1wc1o")
+move = "L"
+arrow = "↓"
+inverse_arrow = "↑"
+tail_position = Vector2(120, 550)
+head_position = Vector2(125, 700)
+
+[sub_resource type="Resource" id="Resource_utk3k"]
+script = ExtResource("1_1wc1o")
+move = "D"
+arrow = "→"
+inverse_arrow = "←"
+tail_position = Vector2(150, 710)
+head_position = Vector2(300, 795)
+
+[sub_resource type="Resource" id="Resource_equgp"]
+script = ExtResource("1_1wc1o")
+move = "B"
+arrow = "↑"
+inverse_arrow = "↓"
+tail_position = Vector2(550, 700)
+head_position = Vector2(560, 530)
+
+[resource]
+script = ExtResource("2_5kugh")
+name = "CUBE3X3"
+scrambled_image = ExtResource("2_ege87")
+solved_image = ExtResource("4_qh2y0")
+cube_category = 0
+icon = ExtResource("1_yacck")
+moves = Array[ExtResource("1_1wc1o")]([SubResource("Resource_rxe2x"), SubResource("Resource_j8fke"), SubResource("Resource_wt4oe"), SubResource("Resource_ej0ep"), SubResource("Resource_utk3k"), SubResource("Resource_equgp")])
+stat_base_value_adjustments = {
+"efficiency": 18.0
+}

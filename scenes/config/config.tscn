@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://cik02ev7vrf7u"]
+
+[ext_resource type="Script" path="res://scenes/config/config.gd" id="1_oe7k7"]
+[ext_resource type="PackedScene" uid="uid://cn3f0h161na5t" path="res://scenes/main_menu/NavigationBar.tscn" id="2_jx80u"]
+
+[node name="Config" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oe7k7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 132.0
+offset_right = 590.0
+offset_bottom = 1058.0
+theme_override_constants/separation = 10
+
+[node name="ResetButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "RESET GAME"
+
+[node name="VictoryBoosterButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "OPEN VICTORY BOOSTER"
+
+[node name="SpecialBoosterButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "OPEN SPECIAL BOOSTER"
+
+[node name="AddRankButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "+30 CUBERANK"
+
+[node name="SubstractRankButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "-30 CUBERANK"
+
+[node name="NavigationBar" parent="." instance=ExtResource("2_jx80u")]
+
+[connection signal="pressed" from="VBoxContainer/VictoryBoosterButton" to="." method="_on_victory_booster_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SpecialBoosterButton" to="." method="_on_special_booster_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/AddRankButton" to="." method="_on_add_rank_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SubstractRankButton" to="." method="_on_substract_rank_button_pressed"]

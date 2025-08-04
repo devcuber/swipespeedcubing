@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://dp8xc5i42r4v5"]
+
+[ext_resource type="Texture2D" uid="uid://c214qumnl70ms" path="res://assets/images/cards/cube2x2_algorithms.png" id="1_43143"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_faqtp"]
+[ext_resource type="Resource" uid="uid://b2hbrlu4rmnj8" path="res://resources/stat_configs/efficiency.tres" id="3_k8g27"]
+
+[resource]
+script = ExtResource("2_faqtp")
+id = "1"
+card_name = "Algorithms"
+rarity = 3
+image = ExtResource("1_43143")
+cube_name = "CUBE2X2"
+stat = ExtResource("3_k8g27")
+description = "Improves [color=green]Move Efficiency[/color]. Fewer moves to solve."

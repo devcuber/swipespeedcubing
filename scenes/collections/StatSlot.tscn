@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccfn83eg6431b"]
+
+[ext_resource type="Texture2D" uid="uid://chydj0j6wds7g" path="res://assets/images/icons/eye.png" id="1_g5oj4"]
+[ext_resource type="Script" path="res://scenes/collections/stat_slot.gd" id="1_op40b"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="3_4ijnv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7xxx"]
+bg_color = Color(0, 1, 1, 1)
+corner_detail = 1
+
+[node name="StatSlot" type="Control"]
+custom_minimum_size = Vector2(179, 61)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -541.0
+offset_bottom = -1219.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_op40b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 179.0
+offset_bottom = 61.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer"]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 2
+texture = ExtResource("1_g5oj4")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="titleLabel" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4ijnv")
+theme_override_font_sizes/font_size = 15
+text = "Speed Reaction"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="valueLabel" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4ijnv")
+theme_override_font_sizes/font_size = 18
+text = "3"
+visible_characters = 4
+visible_ratio = 4.0
+
+[node name="unitLabel" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4ijnv")
+theme_override_font_sizes/font_size = 18
+text = "moves"
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_a7xxx")
+value = 30.0
+show_percentage = false

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://bd1gkhlsqi8ur"]
+
+[ext_resource type="Texture2D" uid="uid://c214qumnl70ms" path="res://assets/images/cards/cube2x2_algorithms.png" id="1_t22i8"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_i1fw7"]
+[ext_resource type="Resource" uid="uid://d2rcaqa6jny3i" path="res://resources/stat_configs/reaction.tres" id="3_dygqv"]
+
+[resource]
+script = ExtResource("2_i1fw7")
+id = "3"
+card_name = "Daily Practice"
+rarity = 1
+image = ExtResource("1_t22i8")
+cube_name = "CUBE2X2"
+stat = ExtResource("3_dygqv")
+description = "Boosts [color=green]Fingertricks[/color]. Reduced move lag between moves."

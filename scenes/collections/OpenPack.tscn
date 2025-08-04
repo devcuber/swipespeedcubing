@@ -1,0 +1,128 @@
+[gd_scene load_steps=8 format=3 uid="uid://dqak4d04jjl5s"]
+
+[ext_resource type="Script" path="res://scenes/collections/open_pack.gd" id="1_udjlp"]
+[ext_resource type="PackedScene" uid="uid://bt180u035mxqc" path="res://scenes/collections/Card.tscn" id="2_ru2gl"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="3_pglps"]
+[ext_resource type="AudioStream" uid="uid://d3gy70k8dwl4s" path="res://assets/sounds/music/Alpha Dance.ogg" id="5_lj3dw"]
+[ext_resource type="PackedScene" uid="uid://c1lf1vbpqbesn" path="res://scenes/main_menu/TopBar.tscn" id="5_q2d4h"]
+[ext_resource type="PackedScene" uid="uid://dwd0odp67y1s3" path="res://scenes/collections/CardDetails.tscn" id="6_xqjki"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1rok"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+
+[node name="OpenPack" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_udjlp")
+card_scene = ExtResource("2_ru2gl")
+
+[node name="Node2D" type="Node2D" parent="."]
+z_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = 106.0
+offset_right = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Level Up 5"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="Control3" parent="VBoxContainer/GridContainer" instance=ExtResource("2_ru2gl")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+
+[node name="Control" parent="VBoxContainer/GridContainer" instance=ExtResource("2_ru2gl")]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+
+[node name="Control2" parent="VBoxContainer/GridContainer" instance=ExtResource("2_ru2gl")]
+layout_mode = 2
+
+[node name="Control4" parent="VBoxContainer/GridContainer" instance=ExtResource("2_ru2gl")]
+layout_mode = 2
+
+[node name="CoinsLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_fonts/font = ExtResource("3_pglps")
+theme_override_font_sizes/font_size = 40
+text = "+🟡3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Control2" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClaimButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_pglps")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_j1rok")
+text = "CLAIM"
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShuffleButton" type="Button" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "📺 REJECT & 
+REDRAW"
+
+[node name="Label" type="Label" parent="VBoxContainer/ShuffleButton"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 5.0
+offset_right = 313.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 30
+text = "2 Left"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_lj3dw")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="TopBar" parent="." instance=ExtResource("5_q2d4h")]
+
+[node name="CardDetails" parent="." instance=ExtResource("6_xqjki")]
+visible = false

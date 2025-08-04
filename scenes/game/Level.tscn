@@ -1,0 +1,240 @@
+[gd_scene load_steps=32 format=3 uid="uid://dce1uqq4sdn4b"]
+
+[ext_resource type="Script" path="res://scenes/game/level.gd" id="1_ls3a4"]
+[ext_resource type="Texture2D" uid="uid://c0ohviyfvdhso" path="res://assets/images/cube3x3/scrambledcube.png" id="2_88j3n"]
+[ext_resource type="AudioStream" uid="uid://baepqkne2pp8h" path="res://assets/sounds/effects/on_arrow_success.ogg" id="2_qji8k"]
+[ext_resource type="AudioStream" uid="uid://dlu7aqv88ukap" path="res://assets/sounds/music/Time Driving.ogg" id="3_7q7jy"]
+[ext_resource type="Texture2D" uid="uid://cbt2sl2p2ki62" path="res://assets/images/cube3x3/whitecross.png" id="3_co3w1"]
+[ext_resource type="Texture2D" uid="uid://m38h7ybwrfj4" path="res://assets/images/cube3x3/whitelayer.png" id="4_pc2l5"]
+[ext_resource type="Texture2D" uid="uid://cue0gv3t6fva6" path="res://assets/images/cube3x3/f2l.png" id="5_avldw"]
+[ext_resource type="Texture2D" uid="uid://c81j8k1h2hsr5" path="res://assets/images/cube3x3/solved.png" id="6_ak4ej"]
+[ext_resource type="PackedScene" uid="uid://cv0vuw6b7odlw" path="res://scenes/game/LevelResults.tscn" id="7_lfnbt"]
+[ext_resource type="Texture2D" uid="uid://dgguigom0agbi" path="res://assets/images/cube2x2/1.png" id="8_pqmnf"]
+[ext_resource type="Texture2D" uid="uid://b4w4rbkklflyb" path="res://assets/images/cube2x2/2.png" id="9_66nh7"]
+[ext_resource type="Texture2D" uid="uid://cy7tv6y2w75xh" path="res://assets/images/cube2x2/3.png" id="10_v1lom"]
+[ext_resource type="Texture2D" uid="uid://cgofjo2iv1kpx" path="res://assets/images/cube2x2/4.png" id="11_bnc87"]
+[ext_resource type="Texture2D" uid="uid://ffwwdowb2n1k" path="res://assets/images/cube2x2/5.png" id="12_7qxix"]
+[ext_resource type="Texture2D" uid="uid://d0a134s2blird" path="res://assets/images/pyraminx/1.png" id="13_c4ngd"]
+[ext_resource type="Texture2D" uid="uid://d3dnf8nxtphru" path="res://assets/images/pyraminx/2.png" id="14_ssro0"]
+[ext_resource type="Texture2D" uid="uid://cpcu82w701rhk" path="res://assets/images/pyraminx/3.png" id="15_huboa"]
+[ext_resource type="Texture2D" uid="uid://cevc30rh12ivd" path="res://assets/images/pyraminx/4.png" id="16_c2vbv"]
+[ext_resource type="Texture2D" uid="uid://c1i35caxhi2t1" path="res://assets/images/pyraminx/5.png" id="17_tjvrd"]
+[ext_resource type="Texture2D" uid="uid://kr0dvljm0w37" path="res://assets/images/cube4x4/1.png" id="18_yqkdv"]
+[ext_resource type="Texture2D" uid="uid://dlaw3m254ga5q" path="res://assets/images/cube4x4/2.png" id="19_2l62x"]
+[ext_resource type="Texture2D" uid="uid://bnjayak2lwsuo" path="res://assets/images/cube4x4/3.png" id="20_elpw0"]
+[ext_resource type="Texture2D" uid="uid://bq3450gafxgke" path="res://assets/images/cube4x4/4.png" id="21_fp8so"]
+[ext_resource type="Texture2D" uid="uid://dppyfgstcd23o" path="res://assets/images/cube4x4/5.png" id="22_hhg14"]
+[ext_resource type="Texture2D" uid="uid://d0eimagodysvj" path="res://assets/images/cube4x4/6.png" id="23_euxtg"]
+
+[sub_resource type="Animation" id="Animation_s8reb"]
+resource_name = "CUBE2X2"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5, 7.5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("8_pqmnf"), ExtResource("9_66nh7"), ExtResource("10_v1lom"), ExtResource("11_bnc87"), ExtResource("12_7qxix")]
+}
+
+[sub_resource type="Animation" id="Animation_lo50w"]
+resource_name = "CUBE3X3"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5, 7.5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("2_88j3n"), ExtResource("3_co3w1"), ExtResource("4_pc2l5"), ExtResource("5_avldw"), ExtResource("6_ak4ej")]
+}
+
+[sub_resource type="Animation" id="Animation_vp0qs"]
+resource_name = "CUBE4X4"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("18_yqkdv"), ExtResource("19_2l62x"), ExtResource("20_elpw0"), ExtResource("21_fp8so"), ExtResource("22_hhg14"), ExtResource("23_euxtg")]
+}
+
+[sub_resource type="Animation" id="Animation_2i57f"]
+resource_name = "PYRAMINX"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5, 7.5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("13_c4ngd"), ExtResource("14_ssro0"), ExtResource("15_huboa"), ExtResource("16_c2vbv"), ExtResource("17_tjvrd")]
+}
+
+[sub_resource type="Animation" id="Animation_8xsyg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_co3w1")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_61y8u"]
+_data = {
+"CUBE2X2": SubResource("Animation_s8reb"),
+"CUBE3X3": SubResource("Animation_lo50w"),
+"CUBE4X4": SubResource("Animation_vp0qs"),
+"PYRAMINX": SubResource("Animation_2i57f"),
+"RESET": SubResource("Animation_8xsyg")
+}
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_ls3a4")
+
+[node name="SFXSoundsPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_qji8k")
+bus = &"SFX"
+
+[node name="MusicSoundsPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_7q7jy")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="HeaderControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 43.0
+offset_right = 723.0
+offset_bottom = 441.0
+
+[node name="DayLabel" type="Label" parent="HeaderControl"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 113.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 30
+text = "DAY X"
+horizontal_alignment = 1
+
+[node name="LevelNameLabel" type="Label" parent="HeaderControl"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 7.0
+offset_right = 602.0
+offset_bottom = 51.0
+theme_override_font_sizes/font_size = 30
+text = "LEVEL NAME"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HeaderControl"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 51.0
+offset_right = 596.0
+offset_bottom = 113.0
+theme_override_font_sizes/font_size = 35
+text = "o.oo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="algLabel" type="Label" parent="HeaderControl"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 104.0
+offset_right = 691.0
+offset_bottom = 195.0
+theme_override_font_sizes/font_size = 40
+text = "RUR'U'"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MessagesLabel" type="Label" parent="HeaderControl"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 243.0
+offset_right = 688.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 40
+text = "Swipe the arrow from tail to tip."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ExitButton" type="Button" parent="HeaderControl"]
+layout_mode = 0
+offset_left = 661.0
+offset_top = 1.0
+offset_right = 717.0
+offset_bottom = 51.0
+theme_override_font_sizes/font_size = 30
+text = "X"
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="AcceptDialog" type="AcceptDialog" parent="."]
+title = "Info!"
+initial_position = 1
+size = Vector2i(200, 100)
+borderless = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_61y8u")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimationPlayer"]
+z_index = -1
+position = Vector2(385, 796)
+scale = Vector2(2.07143, 2.07583)
+texture = ExtResource("3_co3w1")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = 28.0
+offset_top = 1154.0
+offset_right = 690.0
+offset_bottom = 1223.0
+
+[node name="LevelResults" parent="." instance=ExtResource("7_lfnbt")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 4.0
+offset_top = 190.0
+offset_right = 4.0
+offset_bottom = 190.0
+grow_horizontal = 1
+grow_vertical = 1

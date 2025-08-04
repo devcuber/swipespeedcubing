@@ -1,0 +1,167 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxrpxf6ylfk2y"]
+
+[ext_resource type="Script" path="res://scenes/league/league.gd" id="1_4ddg3"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="2_p76n1"]
+[ext_resource type="Texture2D" uid="uid://kgxfowvv24q1" path="res://assets/images/leagues/neon white league.jpg" id="3_q13ou"]
+[ext_resource type="Texture2D" uid="uid://c1i35caxhi2t1" path="res://assets/images/pyraminx/5.png" id="4_4wk2f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmxv7"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+
+[node name="League" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ddg3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Control" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label3" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_p76n1")
+theme_override_font_sizes/font_size = 24
+text = "WELCOME TO"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_p76n1")
+theme_override_font_sizes/font_size = 36
+text = "NEON GREEN LEAGUE"
+horizontal_alignment = 1
+
+[node name="EmblemTextureRect" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+texture = ExtResource("3_q13ou")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_p76n1")
+theme_override_font_sizes/font_size = 24
+text = "🏆Victory Booster🏆"
+horizontal_alignment = 1
+
+[node name="VictoryBoosterRichLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[u]Description[/u]:
+Get one at every victory 
+
+[u]Contents[/u]:
+Quantity: [color=#00FFFF][b]20[/b][/color] cards 
+Coins: [color=#FFFF00][b]3[/b][/color] 🟡
+
+[u]Probabilities[/u]:
+[color=#00FFFF]Common[/color]:		[b]70%[/b]
+[color=#FFFF00]Rare[/color]:				[b]28%[/b]
+[color=#FF00FF]Epic[/color]:				[b]2%[/b]
+"
+fit_content = true
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_p76n1")
+theme_override_font_sizes/font_size = 24
+text = "🏆Special Booster🏆"
+horizontal_alignment = 1
+
+[node name="SpecialBoosterRichLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[u]Contents[/u]:
+Quantity: [color=#00FFFF][b]20[/b][/color] cards
+
+[u]Probabilities[/u]:
+[color=#00FFFF]Common[/color]:		[b]70%[/b]
+[color=#FFFF00]Rare[/color]:				[b]28%[/b]
+[color=#FF00FF]Epic[/color]:				[b]2%[/b]
+"
+fit_content = true
+
+[node name="NewCubeVBoxContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="VBoxContainer/NewCubeVBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.539663, 0.539663, 0.539663, 1)
+theme_override_fonts/font = ExtResource("2_p76n1")
+theme_override_font_sizes/font_size = 20
+text = "NEW CUBE"
+horizontal_alignment = 1
+
+[node name="NewCubeNameLabel" type="Label" parent="VBoxContainer/NewCubeVBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 1, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "PYRAMINX
+"
+horizontal_alignment = 1
+
+[node name="NewCubeTextureRect" type="TextureRect" parent="VBoxContainer/NewCubeVBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+texture = ExtResource("4_4wk2f")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ActionButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_p76n1")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_rmxv7")
+text = "OK"
+
+[node name="Control2" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="pressed" from="VBoxContainer/ActionButton" to="." method="_on_action_button_pressed"]

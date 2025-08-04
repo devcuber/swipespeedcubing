@@ -1,0 +1,87 @@
+[gd_scene load_steps=3 format=3 uid="uid://mxy7hcrfmko3"]
+
+[ext_resource type="Script" path="res://scenes/speed_battle/solves_container.gd" id="1_set1c"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="2_ql327"]
+
+[node name="Control" type="Control"]
+custom_minimum_size = Vector2(281, 237)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -439.0
+offset_bottom = -1043.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_set1c")
+
+[node name="SolvesContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 278.0
+offset_bottom = 244.0
+theme_override_constants/separation = 10
+
+[node name="titleLabel" type="Label" parent="SolvesContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ql327")
+theme_override_font_sizes/font_size = 30
+text = "SOLVES"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SolvesContainer"]
+layout_mode = 2
+
+[node name="Solve1Label" type="Label" parent="SolvesContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ql327")
+theme_override_font_sizes/font_size = 40
+text = "S1: 15.23s"
+
+[node name="Solve1IconLabel" type="Label" parent="SolvesContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+text = "✔️"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SolvesContainer"]
+layout_mode = 2
+
+[node name="Solve2Label" type="Label" parent="SolvesContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ql327")
+theme_override_font_sizes/font_size = 40
+text = "S1: 14.43s"
+
+[node name="Solve2IconLabel" type="Label" parent="SolvesContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+text = "❌"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="SolvesContainer"]
+layout_mode = 2
+
+[node name="Solve3Label" type="Label" parent="SolvesContainer/HBoxContainer3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ql327")
+theme_override_font_sizes/font_size = 40
+text = "S3:   ---"
+
+[node name="Solve3IconLabel" type="Label" parent="SolvesContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1

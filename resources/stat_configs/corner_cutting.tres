@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatDefinition" load_steps=3 format=3 uid="uid://se4h14dfvv40"]
+
+[ext_resource type="Texture2D" uid="uid://bkhbne6b442g3" path="res://assets/images/icons/cube.png" id="1_bsnb4"]
+[ext_resource type="Script" path="res://scripts/models/cubes/stat/StatDefinition.gd" id="2_62n11"]
+
+[resource]
+script = ExtResource("2_62n11")
+id = "corner_cutting"
+display_name = "Corner Cutting"
+unit = "G"
+icon = ExtResource("1_bsnb4")
+color = Color(1, 1, 1, 1)
+calculation_type = 0
+base_value = 0.1
+growth_factor = 0.1

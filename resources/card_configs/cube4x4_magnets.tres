@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://caj4y0uyktk8n"]
+
+[ext_resource type="Texture2D" uid="uid://dwkybvsesyc64" path="res://assets/images/cards/cube4x4_algorithms.jpg" id="1_jf56b"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_17i7p"]
+[ext_resource type="Resource" uid="uid://c6arkf43a4uxi" path="res://resources/stat_configs/magnet_align.tres" id="3_c3dur"]
+
+[resource]
+script = ExtResource("2_17i7p")
+id = "16"
+card_name = "Magnets"
+rarity = 2
+image = ExtResource("1_jf56b")
+cube_name = "CUBE4X4"
+stat = ExtResource("3_c3dur")
+description = "Improves [color=green]Magnet Align[/color]. Reduces swipe alignment error."

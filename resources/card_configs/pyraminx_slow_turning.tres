@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://byv8ysluqo2lh"]
+
+[ext_resource type="Texture2D" uid="uid://embrdxn86505" path="res://assets/images/cards/pyraminx_fingertricks.png" id="1_2okg5"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_o0qv4"]
+[ext_resource type="Resource" uid="uid://bkbfl3mgtwwmr" path="res://resources/stat_configs/lookahead.tres" id="3_75iq2"]
+
+[resource]
+script = ExtResource("2_o0qv4")
+id = "24"
+card_name = "Slow Turning"
+rarity = 1
+image = ExtResource("1_2okg5")
+cube_name = "PYRAMINX"
+stat = ExtResource("3_75iq2")
+description = "Reduces move count while solving"

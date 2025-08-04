@@ -1,0 +1,176 @@
+[gd_scene load_steps=9 format=3 uid="uid://btpsemps0nqp0"]
+
+[ext_resource type="Script" path="res://scenes/credits/final_scene.gd" id="1_t7d64"]
+[ext_resource type="AudioStream" uid="uid://d3gy70k8dwl4s" path="res://assets/sounds/music/Alpha Dance.ogg" id="2_elefv"]
+[ext_resource type="Texture2D" uid="uid://cd2og7bdmxety" path="res://assets/images/icons/logo.png" id="2_n31y3"]
+[ext_resource type="Texture2D" uid="uid://bsy3lffrc7emr" path="res://assets/images/icons/particle_pixel.png" id="3_pllqj"]
+
+[sub_resource type="Gradient" id="Gradient_55o63"]
+offsets = PackedFloat32Array(0.219895, 0.471204, 0.681319, 0.906593)
+colors = PackedColorArray(0, 1, 0, 1, 0.922759, 0.922759, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_288mf"]
+bg_color = Color(0.286275, 0.584314, 0.780392, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ohv6v"]
+bg_color = Color(0.286275, 0.584314, 0.780392, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tkvhy"]
+bg_color = Color(0.192157, 0.364706, 0.513726, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="FinalScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t7d64")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 724.0
+offset_bottom = 1278.0
+color = Color(0.0823529, 0.164706, 0.305882, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 38.0
+offset_right = 670.0
+offset_bottom = 1234.0
+alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="logo" type="TextureRect" parent="ColorRect/VBoxContainer/HBoxContainer2"]
+z_index = 1
+custom_minimum_size = Vector2(50, 100)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_n31y3")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="Node2D" type="Node2D" parent="ColorRect/VBoxContainer/HBoxContainer2/logo"]
+position = Vector2(91, 67)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="ColorRect/VBoxContainer/HBoxContainer2/logo/Node2D"]
+z_index = -1
+position = Vector2(2, -13)
+amount = 100
+lifetime = 2.0
+texture = ExtResource("3_pllqj")
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 99.08
+initial_velocity_max = 500.0
+color_ramp = SubResource("Gradient_55o63")
+
+[node name="SummaryRichTextLabel" type="RichTextLabel" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]
+[b]🧩 Your Journey Summary 🧩[/b]
+
+Cubes unlocked: %d / 13  
+Cubes completed: %d / 13  
+Cards collected: %d / %d  
+
+Tournaments:
+		{\"chapter\": 1, \"place\": \"🥉 3rd place\", \"time\": \"25.20s\"},
+		{\"chapter\": 2, \"place\": \"🥈 2nd place\", \"time\": \"22.50s\"},
+		{\"chapter\": 3, \"place\": \"🥇 1st place\", \"time\": \"19.30s\"},
+		{\"chapter\": 4, \"place\": \"🥇 1st place\", \"time\": \"18.90s\"},
+		{\"chapter\": \"World\", \"place\": \"🥇 1st place\", \"time\": \"17.80s\"}"
+fit_content = true
+
+[node name="Control2" type="Control" parent="ColorRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="CreditsRichTextLabel" type="RichTextLabel" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center] 🧠 Created by: DEVCUBER  
+🎮 Made with Godot 4  
+🎵 Music and assets by https://kenney.nl/
+🙏 Thank you for playing!
+[/center]"
+fit_content = true
+
+[node name="Control3" type="Control" parent="ColorRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_288mf")
+text = "CONTINUE"
+
+[node name="Control" type="Control" parent="ColorRect/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="ShareButton" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_ohv6v")
+text = "SHARE SUMMARY"
+
+[node name="ResetButton" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_tkvhy")
+text = "⚠️ RESET GAME"
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_elefv")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="ResetConfirmationPopup" type="ConfirmationDialog" parent="."]
+position = Vector2i(0, 36)
+size = Vector2i(492, 100)
+dialog_text = "Are you sure you want to reset your progress and start again?"

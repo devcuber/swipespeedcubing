@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://c5084qtojkck3"]
+
+[ext_resource type="Texture2D" uid="uid://cw6kineybqof5" path="res://assets/images/cards/pyraminx_algorithms.png" id="1_c4rlr"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_faqtp"]
+[ext_resource type="Resource" uid="uid://b2hbrlu4rmnj8" path="res://resources/stat_configs/efficiency.tres" id="3_k8g27"]
+
+[resource]
+script = ExtResource("2_faqtp")
+id = "19"
+card_name = "Algorithms"
+rarity = 3
+image = ExtResource("1_c4rlr")
+cube_name = "PYRAMINX"
+stat = ExtResource("3_k8g27")
+description = "Improves [color=green]Fingertricks[/color]. Reduces delay between moves, allowing faster execution."

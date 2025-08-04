@@ -1,0 +1,185 @@
+[gd_scene load_steps=7 format=3 uid="uid://gjvqdit5px4r"]
+
+[ext_resource type="Script" path="res://scenes/results/results.gd" id="1_w1dcy"]
+[ext_resource type="PackedScene" uid="uid://hc2ghuucysgj" path="res://scenes/results/Row.tscn" id="2_l0buq"]
+[ext_resource type="Texture2D" uid="uid://bl6grixcgixjh" path="res://assets/images/icons/1st-place.png" id="4_8xgqm"]
+[ext_resource type="Texture2D" uid="uid://d3nssl03bmifw" path="res://assets/images/icons/2nd-place.png" id="5_23kn2"]
+[ext_resource type="Texture2D" uid="uid://sr7ihsjh07u7" path="res://assets/images/icons/3rd-place.png" id="6_5iof5"]
+[ext_resource type="AudioStream" uid="uid://d3gy70k8dwl4s" path="res://assets/sounds/music/Alpha Dance.ogg" id="7_lt357"]
+
+[node name="Results" type="CanvasLayer"]
+script = ExtResource("1_w1dcy")
+row = ExtResource("2_l0buq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_top = 5.0
+offset_right = 718.0
+offset_bottom = 1341.0
+
+[node name="tournamentNameLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Tournament Name"
+horizontal_alignment = 1
+
+[node name="RoundResultsControl" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="RoundResultsLabel" type="Label" parent="VBoxContainer/RoundResultsControl"]
+layout_mode = 0
+offset_top = 61.0
+offset_right = 708.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 40
+text = "ROUND 1 OF 5 RESULTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinnersControl" type="Control" parent="VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="1TextureRect" type="TextureRect" parent="VBoxContainer/WinnersControl"]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 50.0
+offset_right = 413.0
+offset_bottom = 148.0
+texture = ExtResource("4_8xgqm")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/WinnersControl/1TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.245
+anchor_bottom = -0.245
+offset_left = -72.0
+offset_top = -9.99
+offset_right = 179.0
+offset_bottom = 24.01
+theme_override_font_sizes/font_size = 24
+text = "Jose  Jimenez"
+horizontal_alignment = 1
+
+[node name="2TextureRect" type="TextureRect" parent="VBoxContainer/WinnersControl"]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 73.0
+offset_right = 241.0
+offset_bottom = 171.0
+texture = ExtResource("5_23kn2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/WinnersControl/2TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.245
+anchor_bottom = -0.245
+offset_left = -72.0
+offset_top = -9.99
+offset_right = 179.0
+offset_bottom = 24.01
+theme_override_font_sizes/font_size = 24
+text = "Jose  Jimenez"
+horizontal_alignment = 1
+
+[node name="3TextureRect" type="TextureRect" parent="VBoxContainer/WinnersControl"]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 90.0
+offset_right = 604.0
+offset_bottom = 188.0
+texture = ExtResource("6_5iof5")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/WinnersControl/3TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.245
+anchor_bottom = -0.245
+offset_left = -72.0
+offset_top = -9.99
+offset_right = 179.0
+offset_bottom = 24.01
+theme_override_font_sizes/font_size = 24
+text = "Jose  Jimenez"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Row" parent="VBoxContainer/VBoxContainer" instance=ExtResource("2_l0buq")]
+layout_mode = 2
+
+[node name="Row2" parent="VBoxContainer/VBoxContainer" instance=ExtResource("2_l0buq")]
+layout_mode = 2
+
+[node name="Row3" parent="VBoxContainer/VBoxContainer" instance=ExtResource("2_l0buq")]
+layout_mode = 2
+
+[node name="Row4" parent="VBoxContainer/VBoxContainer" instance=ExtResource("2_l0buq")]
+layout_mode = 2
+
+[node name="Row5" parent="VBoxContainer/VBoxContainer" instance=ExtResource("2_l0buq")]
+layout_mode = 2
+
+[node name="Row6" parent="VBoxContainer/VBoxContainer" instance=ExtResource("2_l0buq")]
+layout_mode = 2
+
+[node name="ResultLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 39
+text = "You Loose!
+Get more cards and try again"
+horizontal_alignment = 1
+
+[node name="Control2" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Control2" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OkButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "NEXT ROUND"
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AbortButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "EXIT
+TOURNAMENT"
+
+[node name="Control3" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_lt357")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

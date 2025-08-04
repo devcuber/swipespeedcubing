@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CompetitionDefinition" load_steps=2 format=3 uid="uid://dbvqelmh36h7e"]
+
+[ext_resource type="Script" path="res://scripts/models/competitions/CompetitionDefinition.gd" id="1_huv30"]
+
+[resource]
+script = ExtResource("1_huv30")
+id = "cube4x4_competition"
+name = "CUBE 4X4 COMPETITION"
+cube = "CUBE4X4"
+prize_1st_place = "MIRROR3X3"
+prize_2nd_place = "AXIS"
+prize_3rd_place = "PYRAMINX"

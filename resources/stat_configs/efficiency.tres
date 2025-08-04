@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatDefinition" load_steps=3 format=3 uid="uid://b2hbrlu4rmnj8"]
+
+[ext_resource type="Texture2D" uid="uid://bv0cq7lewrjkw" path="res://assets/images/icons/book.png" id="1_ysorh"]
+[ext_resource type="Script" path="res://scripts/models/cubes/stat/StatDefinition.gd" id="2_t8ap7"]
+
+[resource]
+script = ExtResource("2_t8ap7")
+id = "efficiency"
+display_name = "Move Efficiency"
+unit = "moves"
+icon = ExtResource("1_ysorh")
+color = Color(1, 1, 1, 1)
+calculation_type = 2
+base_value = 15.0
+growth_factor = 0.933

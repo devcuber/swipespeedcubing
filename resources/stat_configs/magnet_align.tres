@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatDefinition" load_steps=3 format=3 uid="uid://c6arkf43a4uxi"]
+
+[ext_resource type="Texture2D" uid="uid://d2wijrwgaud4b" path="res://assets/images/icons/magnet.png" id="1_ch1la"]
+[ext_resource type="Script" path="res://scripts/models/cubes/stat/StatDefinition.gd" id="2_cwmeb"]
+
+[resource]
+script = ExtResource("2_cwmeb")
+id = "magnet_align"
+display_name = "Magnet Align"
+unit = "N"
+icon = ExtResource("1_ch1la")
+color = Color(1, 1, 1, 1)
+calculation_type = 0
+base_value = 30.0
+growth_factor = 5.0

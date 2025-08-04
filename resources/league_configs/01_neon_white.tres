@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeagueDefinition" load_steps=5 format=3 uid="uid://qblohhnpvfh3"]
+
+[ext_resource type="Resource" uid="uid://2b75oislwywq" path="res://resources/booster_configs/01_neon_white_booster.tres" id="1_uuodr"]
+[ext_resource type="Texture2D" uid="uid://kgxfowvv24q1" path="res://assets/images/leagues/neon white league.jpg" id="2_626jv"]
+[ext_resource type="Resource" uid="uid://begb5xu8uqbk4" path="res://resources/booster_configs/01_neon_white_booster_special.tres" id="2_tge30"]
+[ext_resource type="Script" path="res://scripts/models/league/league_definition.gd" id="4_fsnl6"]
+
+[resource]
+script = ExtResource("4_fsnl6")
+id = "neon_white"
+display_name = "Neon White League"
+min_cuberank = 0
+required_cubes = Array[String](["CUBE3X3"])
+icon = ExtResource("2_626jv")
+max_rank_delta = 50
+booster_definition = ExtResource("1_uuodr")
+special_booster_definition = ExtResource("2_tge30")
+special_booster_cool_down = 900

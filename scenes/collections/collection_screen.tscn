@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3 uid="uid://dm12ccv2dpllb"]
+
+[ext_resource type="Script" path="res://scenes/collections/collection_screen.gd" id="1_vdeq7"]
+[ext_resource type="PackedScene" uid="uid://cvw6nvcinvte0" path="res://scenes/collections/cube_item.tscn" id="2_4ir75"]
+[ext_resource type="PackedScene" uid="uid://c1lf1vbpqbesn" path="res://scenes/main_menu/TopBar.tscn" id="3_628bl"]
+[ext_resource type="PackedScene" uid="uid://cn3f0h161na5t" path="res://scenes/main_menu/NavigationBar.tscn" id="4_fewaw"]
+[ext_resource type="AudioStream" uid="uid://6qlgbgukrkwn" path="res://assets/sounds/music/Retro Mystic.ogg" id="5_xfs5w"]
+
+[node name="CollectionScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vdeq7")
+cube_item_scene = ExtResource("2_4ir75")
+
+[node name="TopBar" parent="." instance=ExtResource("3_628bl")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -301.0
+offset_right = 301.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer"]
+layout_mode = 2
+columns = 3
+
+[node name="CubeItem" parent="VBoxContainer/GridContainer" instance=ExtResource("2_4ir75")]
+layout_mode = 2
+
+[node name="CubeItem2" parent="VBoxContainer/GridContainer" instance=ExtResource("2_4ir75")]
+layout_mode = 2
+
+[node name="CubeItem3" parent="VBoxContainer/GridContainer" instance=ExtResource("2_4ir75")]
+layout_mode = 2
+
+[node name="CubeItem4" parent="VBoxContainer/GridContainer" instance=ExtResource("2_4ir75")]
+layout_mode = 2
+
+[node name="NavigationBar" parent="." instance=ExtResource("4_fewaw")]
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, 1)
+stream = ExtResource("5_xfs5w")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

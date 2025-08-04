@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://7xs503m6v6cb"]
+
+[ext_resource type="Script" path="res://scenes/game/arrow.gd" id="1_7hhj6"]
+[ext_resource type="Texture2D" uid="uid://x0ocjkb5y6ww" path="res://assets/images/arrows/right.png" id="2_r1ilf"]
+[ext_resource type="Texture2D" uid="uid://bbu4s044yxhye" path="res://assets/images/icons/swipe.png" id="3_flhqm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cwye"]
+size = Vector2(174, 48)
+
+[node name="Arrow" type="Node2D"]
+script = ExtResource("1_7hhj6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.941176, 1, 1)
+position = Vector2(92.5, 25)
+scale = Vector2(0.317431, 0.10917)
+texture = ExtResource("2_r1ilf")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 52.0
+offset_top = 5.0
+offset_right = 75.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 50
+text = "R"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(91, 25)
+shape = SubResource("RectangleShape2D_6cwye")
+
+[node name="ExpandTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HintSprite2D" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(20, 37)
+rotation = 1.5708
+scale = Vector2(2, 2)
+texture = ExtResource("3_flhqm")
+
+[connection signal="timeout" from="ExpandTimer" to="." method="_on_expand_timer_timeout"]

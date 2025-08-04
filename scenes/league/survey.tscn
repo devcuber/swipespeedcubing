@@ -1,0 +1,141 @@
+[gd_scene load_steps=8 format=3 uid="uid://xse841lt56cw"]
+
+[ext_resource type="Script" path="res://scenes/league/survey.gd" id="1_q1ybk"]
+[ext_resource type="Texture2D" uid="uid://xmob68kjiagg" path="res://assets/images/background/city_background.jpg" id="2_dh0uj"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="2_xwsns"]
+[ext_resource type="Shader" path="res://scenes/league/surveylogo.gdshader" id="4_ewdyt"]
+[ext_resource type="Texture2D" uid="uid://rn6jjs2tm8lt" path="res://assets/images/icons/logo.jpg" id="5_oof13"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bdhpn"]
+shader = ExtResource("4_ewdyt")
+shader_parameter/border_size = 0.069
+shader_parameter/feather_factor = 1.049
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ovi0r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="Survey" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q1ybk")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.414704, 0.414704, 0.414704, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dh0uj")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Control2" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label3" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_xwsns")
+theme_override_font_sizes/font_size = 24
+text = "Thanks for playing"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+material = SubResource("ShaderMaterial_bdhpn")
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+texture = ExtResource("5_oof13")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/TextureRect"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -23.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_xwsns")
+theme_override_font_sizes/font_size = 18
+text = "BETA"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.564706, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_xwsns")
+theme_override_font_sizes/font_size = 18
+text = "Your feedback is invaluable. 
+Take a quick survey and receive a special in-game reward!  "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="TakeSurveyButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_xwsns")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_ovi0r")
+text = "Take Survey 
+& 
+Get Reward"
+
+[node name="SkipButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_xwsns")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_ovi0r")
+text = "Later "
+
+[node name="Control" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/TakeSurveyButton" to="." method="_on_take_survey_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/SkipButton" to="." method="_on_skip_button_pressed"]

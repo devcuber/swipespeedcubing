@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BoosterDefinition" load_steps=2 format=3 uid="uid://ct1x7fo04c0ac"]
+
+[ext_resource type="Script" path="res://scripts/models/cards/boosterDefinition.gd" id="1_hojbs"]
+
+[resource]
+script = ExtResource("1_hojbs")
+booster_name = "Neon Speed Booster"
+max_slots = 4
+max_cards = 12
+coins = 10
+max_rarity_counts = {
+1: 12,
+2: 5,
+3: 2
+}
+rarity_probabilities = {
+1: 0.8,
+2: 0.18,
+3: 0.02
+}

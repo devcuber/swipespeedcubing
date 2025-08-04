@@ -1,0 +1,70 @@
+[gd_scene load_steps=5 format=3 uid="uid://cvw6nvcinvte0"]
+
+[ext_resource type="Texture2D" uid="uid://c1i35caxhi2t1" path="res://assets/images/pyraminx/5.png" id="1_8ano4"]
+[ext_resource type="Script" path="res://scenes/collections/cube_item.gd" id="1_l5nhf"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="2_n13bd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_heu33"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="CubeItem" type="Control"]
+custom_minimum_size = Vector2(198, 161)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 198.0
+offset_bottom = 161.0
+script = ExtResource("1_l5nhf")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("1_8ano4")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="NotificationLabel" type="Label" parent="Button"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -20.0
+offset_bottom = 31.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_n13bd")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_heu33")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Button"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.501961, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("2_n13bd")
+theme_override_font_sizes/font_size = 18
+text = "PYRAMINX"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

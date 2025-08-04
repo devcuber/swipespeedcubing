@@ -1,0 +1,317 @@
+[gd_scene load_steps=21 format=3 uid="uid://brm7n7yrvp0la"]
+
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu.gd" id="1_wlvwx"]
+[ext_resource type="PackedScene" uid="uid://c1lf1vbpqbesn" path="res://scenes/main_menu/TopBar.tscn" id="3_0kv43"]
+[ext_resource type="AudioStream" uid="uid://6qlgbgukrkwn" path="res://assets/sounds/music/Retro Mystic.ogg" id="3_dh6l5"]
+[ext_resource type="Script" path="res://scenes/main_menu/league_control.gd" id="4_jr11n"]
+[ext_resource type="Shader" path="res://scenes/main_menu/logo.gdshader" id="4_m4k8c"]
+[ext_resource type="Texture2D" uid="uid://rn6jjs2tm8lt" path="res://assets/images/icons/logo.jpg" id="5_brv35"]
+[ext_resource type="Texture2D" uid="uid://c4mk0pwqdnghe" path="res://assets/images/characters/neon_blaze_profile.png" id="7_1q4au"]
+[ext_resource type="Texture2D" uid="uid://cfajlt3sg4h6r" path="res://assets/images/leagues/neon red league.jpg" id="7_21xgi"]
+[ext_resource type="PackedScene" uid="uid://cn3f0h161na5t" path="res://scenes/main_menu/NavigationBar.tscn" id="8_ypbmf"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="9_mxqar"]
+[ext_resource type="Texture2D" uid="uid://cf0uaknorsvy3" path="res://assets/images/leagues/neon orange league.jpg" id="10_g2jkm"]
+[ext_resource type="Script" path="res://scenes/main_menu/special_booster_v_box_container.gd" id="10_psytu"]
+[ext_resource type="Texture2D" uid="uid://bse5tesu8su2w" path="res://assets/images/neon_circle.jpg" id="11_nss54"]
+[ext_resource type="StyleBox" uid="uid://c7rn8hxhs2n15" path="res://scenes/speed_battle/button_stylebox.tres" id="13_1xvnm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ye1wf"]
+shader = ExtResource("4_m4k8c")
+shader_parameter/border_size = 0.155
+shader_parameter/feather_factor = 0.155
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rspvd"]
+bg_color = Color(0, 1, 1, 1)
+border_width_left = 5
+border_width_right = 5
+border_color = Color(0, 0, 1, 0.607843)
+border_blend = true
+shadow_color = Color(0, 0, 1, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnqxe"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.6, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ao8xp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1njsp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.815686, 0.247059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bit6"]
+
+[node name="MainMenu" type="CanvasLayer"]
+script = ExtResource("1_wlvwx")
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_dh6l5")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="TopBar" parent="." instance=ExtResource("3_0kv43")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 39.0
+offset_top = 108.0
+offset_right = 674.0
+offset_bottom = 1148.0
+theme_override_constants/separation = 30
+
+[node name="LogoTextureRect" type="TextureRect" parent="VBoxContainer"]
+material = SubResource("ShaderMaterial_ye1wf")
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("5_brv35")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="LeagueControl" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("4_jr11n")
+
+[node name="PointNode2D" type="Node2D" parent="VBoxContainer/LeagueControl"]
+
+[node name="Panel" type="Panel" parent="VBoxContainer/LeagueControl"]
+custom_minimum_size = Vector2(10, 400)
+layout_mode = 2
+offset_left = 299.0
+offset_top = 1.0
+offset_right = 309.0
+offset_bottom = 401.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rspvd")
+
+[node name="NextLeagueColorRect" type="ColorRect" parent="VBoxContainer/LeagueControl/Panel"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 47.0
+offset_right = 15.0
+offset_bottom = 50.0
+color = Color(0, 1, 1, 1)
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/LeagueControl/Panel/NextLeagueColorRect"]
+layout_mode = 0
+offset_left = -119.0
+offset_top = -52.0
+offset_right = 2.0
+offset_bottom = 54.0
+texture = ExtResource("7_21xgi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/LeagueControl/Panel/NextLeagueColorRect"]
+layout_mode = 0
+offset_left = -331.0
+offset_top = -41.0
+offset_right = -115.0
+offset_bottom = -10.0
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 18
+text = "White Neon League"
+horizontal_alignment = 1
+
+[node name="RankLabel" type="Label" parent="VBoxContainer/LeagueControl/Panel/NextLeagueColorRect"]
+layout_mode = 0
+offset_left = -328.0
+offset_top = -12.0
+offset_right = -132.0
+offset_bottom = 12.0
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 18
+text = "2,000 CRank"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="PlayerColorRect" type="ColorRect" parent="VBoxContainer/LeagueControl/Panel"]
+layout_mode = 0
+offset_left = -19.0
+offset_top = 92.0
+offset_right = 30.0
+offset_bottom = 94.0
+color = Color(0, 1, 1, 1)
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/LeagueControl/Panel/PlayerColorRect"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -48.0
+offset_right = 151.0
+offset_bottom = 51.0
+texture = ExtResource("7_1q4au")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/LeagueControl/Panel/PlayerColorRect"]
+layout_mode = 0
+offset_left = 155.0
+offset_top = -38.0
+offset_right = 393.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 18
+text = "Neon Blaze
+1750 CubeRank"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CurrentLeagueColorRect" type="ColorRect" parent="VBoxContainer/LeagueControl/Panel"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 358.0
+offset_right = 15.0
+offset_bottom = 361.0
+color = Color(0, 1, 1, 1)
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/LeagueControl/Panel/CurrentLeagueColorRect"]
+layout_mode = 0
+offset_left = -122.0
+offset_top = -54.0
+offset_right = 3.0
+offset_bottom = 57.0
+texture = ExtResource("10_g2jkm")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="RankLabel" type="Label" parent="VBoxContainer/LeagueControl/Panel/CurrentLeagueColorRect"]
+layout_mode = 0
+offset_left = -331.0
+offset_top = 1.0
+offset_right = -134.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 18
+text = "1,000 CRank"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/LeagueControl/Panel/CurrentLeagueColorRect"]
+layout_mode = 0
+offset_left = -334.0
+offset_top = -25.0
+offset_right = -122.0
+offset_bottom = -1.0
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 18
+text = "White Neon League"
+horizontal_alignment = 2
+
+[node name="SpecialBoosterVBoxContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+script = ExtResource("10_psytu")
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/SpecialBoosterVBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "SPECIAL BOOSTER"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/SpecialBoosterVBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ProgressBar" type="TextureProgressBar" parent="VBoxContainer/SpecialBoosterVBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+value = 20.0
+fill_mode = 4
+nine_patch_stretch = true
+texture_under = ExtResource("11_nss54")
+texture_progress = ExtResource("11_nss54")
+tint_under = Color(1, 1, 1, 0.105882)
+tint_progress = Color(0.964706, 0.964706, 0.964706, 1)
+
+[node name="Label" type="Label" parent="VBoxContainer/SpecialBoosterVBoxContainer/HBoxContainer/ProgressBar"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 27.0
+offset_right = 76.0
+offset_bottom = 69.0
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "2/5"
+
+[node name="Button" type="Button" parent="VBoxContainer/SpecialBoosterVBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = ExtResource("13_1xvnm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qnqxe")
+theme_override_styles/normal = ExtResource("13_1xvnm")
+text = "CLAIM"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BattleButton" type="Button" parent="VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ao8xp")
+text = "SPEED
+BATTLE"
+
+[node name="CompetitionButton" type="Button" parent="VBoxContainer/HBoxContainer2"]
+visible = false
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.815686, 0.247059, 1)
+theme_override_fonts/font = ExtResource("9_mxqar")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_1njsp")
+text = "COMPETITION"
+
+[node name="NavigationBar" parent="." instance=ExtResource("8_ypbmf")]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 579.0
+offset_top = 80.0
+offset_right = 675.0
+offset_bottom = 174.0
+
+[node name="LockedLabel" type="Label" parent="."]
+visible = false
+offset_left = 216.0
+offset_top = 426.0
+offset_right = 527.0
+offset_bottom = 513.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_4bit6")
+text = "🔒 Locked! Complete the previous chapter"
+autowrap_mode = 3

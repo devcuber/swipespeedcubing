@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3 uid="uid://b3wwhywtkpr1a"]
+
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="1_4g2j5"]
+[ext_resource type="Script" path="res://scenes/competitions/competition_screen.gd" id="1_58l6j"]
+[ext_resource type="PackedScene" uid="uid://ck0v4ihtktbjk" path="res://scenes/competitions/CompetitionCard.tscn" id="2_pffxh"]
+[ext_resource type="PackedScene" uid="uid://cn3f0h161na5t" path="res://scenes/main_menu/NavigationBar.tscn" id="4_tpae7"]
+[ext_resource type="AudioStream" uid="uid://6qlgbgukrkwn" path="res://assets/sounds/music/Retro Mystic.ogg" id="6_rcgkw"]
+
+[node name="CompetitionScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = 99.0
+offset_right = -34.0
+offset_bottom = -129.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_58l6j")
+competition_scene = ExtResource("2_pffxh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 644.0
+offset_bottom = 1050.0
+theme_override_constants/separation = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_4g2j5")
+theme_override_font_sizes/font_size = 40
+text = "COMPETITIONS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_4g2j5")
+theme_override_font_sizes/font_size = 20
+text = "Select your challenge"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 950)
+layout_mode = 2
+
+[node name="CompetitionsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="CompetitionCard" parent="VBoxContainer/ScrollContainer/CompetitionsVBoxContainer" instance=ExtResource("2_pffxh")]
+layout_mode = 2
+
+[node name="CompetitionCard2" parent="VBoxContainer/ScrollContainer/CompetitionsVBoxContainer" instance=ExtResource("2_pffxh")]
+layout_mode = 2
+
+[node name="NavigationBar" parent="." instance=ExtResource("4_tpae7")]
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_rcgkw")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

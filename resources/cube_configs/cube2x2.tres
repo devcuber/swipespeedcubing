@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CubeDefinition" load_steps=12 format=3 uid="uid://cb2qpgv6hwiui"]
+
+[ext_resource type="Texture2D" uid="uid://0yn606whobj3" path="res://assets/images/icons/icon2x2.png" id="1_qsyh7"]
+[ext_resource type="Script" path="res://scripts/models/cubes/move.gd" id="2_moukn"]
+[ext_resource type="Texture2D" uid="uid://dgguigom0agbi" path="res://assets/images/cube2x2/1.png" id="3_koxj2"]
+[ext_resource type="Script" path="res://scripts/models/cubes/cube_definition.gd" id="4_3yces"]
+[ext_resource type="Texture2D" uid="uid://ffwwdowb2n1k" path="res://assets/images/cube2x2/5.png" id="5_1dnhh"]
+
+[sub_resource type="Resource" id="Resource_rxe2x"]
+script = ExtResource("2_moukn")
+move = "R"
+arrow = "↑"
+inverse_arrow = "↓"
+tail_position = Vector2(290, 730)
+head_position = Vector2(290, 590)
+
+[sub_resource type="Resource" id="Resource_j8fke"]
+script = ExtResource("2_moukn")
+move = "U"
+arrow = "←"
+inverse_arrow = "→"
+tail_position = Vector2(300, 590)
+head_position = Vector2(150, 520)
+
+[sub_resource type="Resource" id="Resource_wt4oe"]
+script = ExtResource("2_moukn")
+move = "F"
+arrow = "↓"
+inverse_arrow = "↑"
+tail_position = Vector2(440, 570)
+head_position = Vector2(440, 740)
+
+[sub_resource type="Resource" id="Resource_ej0ep"]
+script = ExtResource("2_moukn")
+move = "L"
+arrow = "↓"
+inverse_arrow = "↑"
+tail_position = Vector2(170, 550)
+head_position = Vector2(175, 700)
+
+[sub_resource type="Resource" id="Resource_utk3k"]
+script = ExtResource("2_moukn")
+move = "D"
+arrow = "→"
+inverse_arrow = "←"
+tail_position = Vector2(150, 680)
+head_position = Vector2(300, 765)
+
+[sub_resource type="Resource" id="Resource_equgp"]
+script = ExtResource("2_moukn")
+move = "B"
+arrow = "↑"
+inverse_arrow = "↓"
+tail_position = Vector2(550, 700)
+head_position = Vector2(560, 530)
+
+[resource]
+script = ExtResource("4_3yces")
+name = "CUBE2X2"
+scrambled_image = ExtResource("3_koxj2")
+solved_image = ExtResource("5_1dnhh")
+cube_category = 0
+icon = ExtResource("1_qsyh7")
+moves = Array[ExtResource("2_moukn")]([SubResource("Resource_rxe2x"), SubResource("Resource_j8fke"), SubResource("Resource_wt4oe"), SubResource("Resource_ej0ep"), SubResource("Resource_utk3k"), SubResource("Resource_equgp")])
+stat_base_value_adjustments = {
+"efficiency": 13.0
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatDefinition" load_steps=3 format=3 uid="uid://8rq4gkpeqisd"]
+
+[ext_resource type="Texture2D" uid="uid://cnh5ssl7hxomx" path="res://assets/images/icons/time.png" id="1_iyor0"]
+[ext_resource type="Script" path="res://scripts/models/cubes/stat/StatDefinition.gd" id="2_hlnlq"]
+
+[resource]
+script = ExtResource("2_hlnlq")
+id = "inspection"
+display_name = "Inspection"
+unit = "s"
+icon = ExtResource("1_iyor0")
+color = Color(1, 1, 1, 1)
+calculation_type = 0
+base_value = 0.0
+growth_factor = 1.0

@@ -1,0 +1,264 @@
+[gd_scene load_steps=19 format=3 uid="uid://ds8j3oc2kaoib"]
+
+[ext_resource type="Script" path="res://scenes/speed_battle/speed_battle_screen.gd" id="1_rpifi"]
+[ext_resource type="Texture2D" uid="uid://ds7kbpd0xib0g" path="res://assets/images/background/speed_battle_background.jpg" id="2_lvu7y"]
+[ext_resource type="Shader" path="res://scenes/speed_battle/speed_battle_screen_character.gdshader" id="3_cqov7"]
+[ext_resource type="Shader" path="res://scenes/speed_battle/league_icon.gdshader" id="3_lrow6"]
+[ext_resource type="Texture2D" uid="uid://kgxfowvv24q1" path="res://assets/images/leagues/neon white league.jpg" id="4_qs080"]
+[ext_resource type="Texture2D" uid="uid://c7cyqv74rogy6" path="res://assets/images/characters/neon_blaze.png" id="6_ke2lc"]
+[ext_resource type="Texture2D" uid="uid://btuohs2g834vd" path="res://assets/images/characters/phoenix_twist.jpg" id="6_njpyq"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="7_fjtbn"]
+[ext_resource type="PackedScene" uid="uid://bh8jxysofvgwd" path="res://scenes/speed_battle/info_panel.tscn" id="7_v1rk2"]
+[ext_resource type="Texture2D" uid="uid://cy6l7mw266ixk" path="res://assets/images/icons/icon3x3.png" id="8_eqd6m"]
+[ext_resource type="PackedScene" uid="uid://mxy7hcrfmko3" path="res://scenes/speed_battle/solves_container.tscn" id="10_fr7h6"]
+[ext_resource type="StyleBox" uid="uid://c7rn8hxhs2n15" path="res://scenes/speed_battle/button_stylebox.tres" id="10_if84j"]
+[ext_resource type="PackedScene" uid="uid://c1lf1vbpqbesn" path="res://scenes/main_menu/TopBar.tscn" id="11_j5rs4"]
+[ext_resource type="AudioStream" uid="uid://dlu7aqv88ukap" path="res://assets/sounds/music/Time Driving.ogg" id="14_bg7dn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1nbas"]
+shader = ExtResource("3_lrow6")
+shader_parameter/radius = 0.391
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_joidm"]
+shader = ExtResource("3_cqov7")
+shader_parameter/u_radius = 0.775
+shader_parameter/u_blur_width = 0.665
+shader_parameter/u_roundness = 0.5
+shader_parameter/u_center_y_offset = -0.123
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hejup"]
+shader = ExtResource("3_cqov7")
+shader_parameter/u_radius = 0.9
+shader_parameter/u_blur_width = 0.783
+shader_parameter/u_roundness = 0.5
+shader_parameter/u_center_y_offset = -0.154
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_us77k"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 0, 1)
+
+[node name="SpeedBattleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rpifi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+modulate = Color(0.0117647, 0.027451, 0.478431, 1)
+z_index = -1
+offset_left = 6.0
+offset_top = 103.0
+offset_right = 715.0
+offset_bottom = 1283.0
+texture = ExtResource("2_lvu7y")
+expand_mode = 1
+
+[node name="LeagueTextureRect" type="TextureRect" parent="CanvasLayer"]
+z_index = 1
+material = SubResource("ShaderMaterial_1nbas")
+offset_left = 440.0
+offset_top = 479.0
+offset_right = 710.0
+offset_bottom = 712.0
+texture = ExtResource("4_qs080")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="LeagueNameLabel" type="Label" parent="CanvasLayer/LeagueTextureRect"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 23.0
+offset_right = 281.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.901961, 0.929412, 0.027451, 1)
+theme_override_colors/font_shadow_color = Color(0.901961, 0.929412, 0.027451, 1)
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 25
+text = "Neon Novice League"
+horizontal_alignment = 1
+
+[node name="RivalTextureRect" type="TextureRect" parent="CanvasLayer"]
+z_index = -1
+material = SubResource("ShaderMaterial_joidm")
+offset_left = -164.0
+offset_top = 97.0
+offset_right = 576.0
+offset_bottom = 847.0
+texture = ExtResource("6_njpyq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultLabel" type="Label" parent="CanvasLayer/RivalTextureRect"]
+visible = false
+layout_mode = 0
+offset_left = 166.0
+offset_top = 312.0
+offset_right = 528.0
+offset_bottom = 388.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 60
+text = "DEFEAT"
+horizontal_alignment = 1
+
+[node name="RankResultLabel" type="Label" parent="CanvasLayer/RivalTextureRect/ResultLabel"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 66.0
+offset_right = 364.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 24
+text = "-32 CUBERANK"
+horizontal_alignment = 1
+
+[node name="RivalInfoPanel" parent="CanvasLayer" instance=ExtResource("7_v1rk2")]
+offset_left = 411.0
+offset_top = 104.0
+offset_right = -9.0
+offset_bottom = -1013.0
+color = Color(0, 1, 1, 1)
+
+[node name="PlayerInfoPanel" parent="CanvasLayer" instance=ExtResource("7_v1rk2")]
+offset_left = 13.0
+offset_top = 922.0
+offset_right = -407.0
+offset_bottom = -195.0
+color = Color(0.917647, 0, 1, 1)
+
+[node name="CubeTextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_left = 2.0
+offset_top = 542.0
+offset_right = 155.0
+offset_bottom = 642.0
+texture = ExtResource("8_eqd6m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/CubeTextureRect"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 99.0
+offset_right = 149.0
+offset_bottom = 123.0
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 18
+text = "Personal Best"
+
+[node name="PersonalBestLabel" type="Label" parent="CanvasLayer/CubeTextureRect"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 138.0
+offset_right = 112.0
+offset_bottom = 162.0
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 18
+text = "12.23 s"
+
+[node name="PlayerTextureRect" type="TextureRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_hejup")
+offset_left = 335.0
+offset_top = 658.0
+offset_right = 707.0
+offset_bottom = 1197.0
+texture = ExtResource("6_ke2lc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultLabel" type="Label" parent="CanvasLayer/PlayerTextureRect"]
+visible = false
+layout_mode = 0
+offset_left = 18.0
+offset_top = 312.0
+offset_right = 380.0
+offset_bottom = 388.0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 1, 1, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 60
+text = "VICTORY"
+horizontal_alignment = 1
+
+[node name="RankResultLabel" type="Label" parent="CanvasLayer/PlayerTextureRect/ResultLabel"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 66.0
+offset_right = 364.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 1, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 24
+text = "+32 CUBERANK"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 257.0
+offset_top = 549.0
+offset_right = 438.0
+offset_bottom = 678.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_us77k")
+text = "VS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -307.0
+offset_top = -165.0
+offset_right = 308.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_fjtbn")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = ExtResource("10_if84j")
+theme_override_styles/hover = ExtResource("10_if84j")
+theme_override_styles/normal = ExtResource("10_if84j")
+text = "NEXT ROUND"
+
+[node name="RivalSolvesContainer" parent="CanvasLayer" instance=ExtResource("10_fr7h6")]
+offset_left = 377.0
+offset_top = 280.0
+offset_right = -62.0
+offset_bottom = -763.0
+color = Color(0, 1, 1, 1)
+
+[node name="PlayerSolvesContainer" parent="CanvasLayer" instance=ExtResource("10_fr7h6")]
+offset_left = 85.0
+offset_top = 675.0
+offset_right = -354.0
+offset_bottom = -368.0
+color = Color(0.917647, 0, 1, 1)
+
+[node name="TopBar" parent="." instance=ExtResource("11_j5rs4")]
+
+[node name="MusicSoundsPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_bg7dn")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

@@ -1,0 +1,116 @@
+[gd_scene load_steps=8 format=3 uid="uid://ck0v4ihtktbjk"]
+
+[ext_resource type="Texture2D" uid="uid://c81j8k1h2hsr5" path="res://assets/images/cube3x3/solved.png" id="1_476o3"]
+[ext_resource type="FontFile" uid="uid://2v0qa1oa6ioj" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="1_dxyas"]
+[ext_resource type="Script" path="res://scenes/competitions/competition_card.gd" id="1_idv4h"]
+[ext_resource type="Texture2D" uid="uid://bl6grixcgixjh" path="res://assets/images/icons/1st-place.png" id="2_0yn4t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7bqw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxjqi"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qjdhr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 1, 1)
+
+[node name="CompetitionCard" type="Control"]
+custom_minimum_size = Vector2(0, 237)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1043.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_idv4h")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_top = 17.0
+offset_right = 619.0
+offset_bottom = 236.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m7bqw")
+
+[node name="BadgeTextureRect" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = 543.0
+offset_top = -16.0
+offset_right = 656.0
+offset_bottom = 72.0
+texture = ExtResource("2_0yn4t")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_right = 618.0
+offset_bottom = 218.0
+theme_override_constants/separation = 10
+
+[node name="CompetitionNameLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_dxyas")
+theme_override_font_sizes/font_size = 38
+text = "Cube 3x3 Competition"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="Control" type="Control" parent="Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="CompetitionTextureRect" type="TextureRect" parent="Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_476o3")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+
+[node name="RankLabel" type="Label" parent="Panel/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("1_dxyas")
+theme_override_font_sizes/font_size = 22
+text = "Best Rank: 1st"
+
+[node name="AvgLabel" type="Label" parent="Panel/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "⏱️ Ao5: 18.42s"
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_dxyas")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yxjqi")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qjdhr")
+text = "PLAY"
+
+[node name="Control2" type="Control" parent="Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2

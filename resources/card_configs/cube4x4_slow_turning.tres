@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=4 format=3 uid="uid://cylisw2yn7cr4"]
+
+[ext_resource type="Texture2D" uid="uid://dwkybvsesyc64" path="res://assets/images/cards/cube4x4_algorithms.jpg" id="1_hql0x"]
+[ext_resource type="Script" path="res://scripts/models/cards/CardDefinition.gd" id="2_o0qv4"]
+[ext_resource type="Resource" uid="uid://bkbfl3mgtwwmr" path="res://resources/stat_configs/lookahead.tres" id="3_75iq2"]
+
+[resource]
+script = ExtResource("2_o0qv4")
+id = "18"
+card_name = "Slow Turning"
+rarity = 1
+image = ExtResource("1_hql0x")
+cube_name = "CUBE4X4"
+stat = ExtResource("3_75iq2")
+description = "Improves [color=green]Lookahead[/color]. you can see next moves."

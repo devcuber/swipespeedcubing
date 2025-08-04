@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeagueDefinition" load_steps=5 format=3 uid="uid://b4xyf0v11lf1l"]
+
+[ext_resource type="Resource" uid="uid://ct1x7fo04c0ac" path="res://resources/booster_configs/04_neon_red_booster.tres" id="1_tygy8"]
+[ext_resource type="Texture2D" uid="uid://cfajlt3sg4h6r" path="res://assets/images/leagues/neon red league.jpg" id="2_gt0m1"]
+[ext_resource type="Resource" uid="uid://d1tsmy4xtxns" path="res://resources/booster_configs/04_neon_red_booster_special.tres" id="2_k13ff"]
+[ext_resource type="Script" path="res://scripts/models/league/league_definition.gd" id="3_2hbqk"]
+
+[resource]
+script = ExtResource("3_2hbqk")
+id = "neon_red"
+display_name = "Neon Red League"
+min_cuberank = 600
+required_cubes = Array[String](["CUBE3X3", "PYRAMINX", "CUBE2X2", "CUBE4X4"])
+icon = ExtResource("2_gt0m1")
+max_rank_delta = 50
+booster_definition = ExtResource("1_tygy8")
+special_booster_definition = ExtResource("2_k13ff")
+special_booster_cool_down = 28800

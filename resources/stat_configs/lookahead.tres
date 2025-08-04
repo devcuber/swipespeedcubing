@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatDefinition" load_steps=3 format=3 uid="uid://bkbfl3mgtwwmr"]
+
+[ext_resource type="Texture2D" uid="uid://chydj0j6wds7g" path="res://assets/images/icons/eye.png" id="1_nr88a"]
+[ext_resource type="Script" path="res://scripts/models/cubes/stat/StatDefinition.gd" id="2_t2ohd"]
+
+[resource]
+script = ExtResource("2_t2ohd")
+id = "lookahead"
+display_name = "Lookahead"
+unit = "moves"
+icon = ExtResource("1_nr88a")
+color = Color(1, 1, 1, 1)
+calculation_type = 0
+base_value = 0.0
+growth_factor = 1.0
